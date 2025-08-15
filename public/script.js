@@ -44,7 +44,7 @@ window.addEventListener('DOMContentLoaded', () => {
                 borderColor: 'blue',
                 backgroundColor: 'rgba(0,0,255,0.2)',
                 fill: true
-            }]
+            }]// Podria definir mas datasets para graficar mas lineas
         },
         options: {
             responsive: true,
@@ -59,7 +59,7 @@ window.addEventListener('DOMContentLoaded', () => {
     const socket = io(); // es una función global proporcionada por Socket.IO (cliente).
     socket.on('nuevosDatos', (dato) => {//.on('evento', callback) escucha un evento emitido por el servidor.
         const tiempo = new Date().toLocaleTimeString();
-        liveChart.data.labels.push(tiempo);//eje x
+        liveChart.data.labels.push(tiempo);//eje x. push agrega un nuevo valor al final de la serie
         liveChart.data.datasets[0].data.push(dato.valor);//eje y
 
         if (liveChart.data.labels.length > 10) {
