@@ -57,6 +57,7 @@ window.addEventListener('DOMContentLoaded', () => {
     });
 
     const socket = io(); // es una función global proporcionada por Socket.IO (cliente).
+
     socket.on('nuevosDatos', (dato) => {//.on('evento', callback) escucha un evento emitido por el servidor.
         const tiempo = new Date().toLocaleTimeString();
         liveChart.data.labels.push(tiempo);//eje x. push agrega un nuevo valor al final de la serie
@@ -69,6 +70,47 @@ window.addEventListener('DOMContentLoaded', () => {
 
         liveChart.update();
     });
+
+
+
+
+
+    const ctx1 = document.getElementById('liveChartUDP').getContext('2d');
+    const liveChartUDP = new Chart(ctx1, {
+        type: 'line',   // tipo de gráfico: línea
+        data: {
+            labels: [], // eje X, inicialmente vacío
+            datasets: [{
+                label: 'Valor desde Python', // nombre de la línea
+                data: [],                     // eje Y, inicialmente vacío
+                borderColor: 'blue',
+                backgroundColor: 'rgba(0,0,255,0.2)',
+                fill: true
+            }]// Podria definir mas datasets para graficar mas lineas
+        },
+        options: {
+            responsive: true,
+            animation: false, // desactiva animaciones para tiempo real
+            scales: {
+                x: { title: { display: true, text: 'Tiempo' } },
+                y: { title: { display: true, text: 'Valor' } }
+            }
+        }
+    });
+    socket.on('nuevosDatosUDP', (data) => {
+        console.log('Datos recibidos del servidor:', data);
+
+        // Suponiendo que el gráfico ya está creado
+        liveChartUDP.data.labels.push(new Date().toLocaleTimeString());
+        liveChartUDP.data.datasets[0].data.push(data.valor);
+
+        if (liveChartUDP.data.labels.length > 10) {
+            liveChartUDP.data.labels.shift();
+            liveChartUDP.data.datasets[0].data.shift();
+        }
+
+    liveChartUDP.update();
+});
 });
 
 cargarDatos();
