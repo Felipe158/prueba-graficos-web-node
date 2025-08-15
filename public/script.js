@@ -19,13 +19,10 @@ async function cargarDatos() {
         </div>
     `;
 
-
-    // Python
+    // Python (datos iniciales)
     const response = await fetch('/api/python');
     if (!response.ok) throw new Error('Error en la respuesta del servidor');
-    console.log(response)
     const dataJson = await response.json();
-    console.log(dataJson)
     document.getElementById('python').innerHTML = `
         <div class="card">
             <h3>Nombre: ${dataJson.nombre}</h3>
@@ -33,5 +30,45 @@ async function cargarDatos() {
         </div>
     `;
 }
+let liveChart; // global
+
+window.addEventListener('DOMContentLoaded', () => {
+    const ctx = document.getElementById('liveChart').getContext('2d');
+    const liveChart = new Chart(ctx, {
+        type: 'line',   // tipo de gráfico: línea
+        data: {
+            labels: [], // eje X, inicialmente vacío
+            datasets: [{
+                label: 'Valor desde Python', // nombre de la línea
+                data: [],                     // eje Y, inicialmente vacío
+                borderColor: 'blue',
+                backgroundColor: 'rgba(0,0,255,0.2)',
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            animation: false, // desactiva animaciones para tiempo real
+            scales: {
+                x: { title: { display: true, text: 'Tiempo' } },
+                y: { title: { display: true, text: 'Valor' } }
+            }
+        }
+    });
+
+    const socket = io(); // es una función global proporcionada por Socket.IO (cliente).
+    socket.on('nuevosDatos', (dato) => {//.on('evento', callback) escucha un evento emitido por el servidor.
+        const tiempo = new Date().toLocaleTimeString();
+        liveChart.data.labels.push(tiempo);//eje x
+        liveChart.data.datasets[0].data.push(dato.valor);//eje y
+
+        if (liveChart.data.labels.length > 10) {
+            liveChart.data.labels.shift();
+            liveChart.data.datasets[0].data.shift();
+        }
+
+        liveChart.update();
+    });
+});
 
 cargarDatos();

@@ -4,12 +4,25 @@
     <meta charset="UTF-8">
     <title>Panel Financiero</title>
     <link rel="stylesheet" href="styles.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
 </head>
 <body>
+    <!-- Socket.IO -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
     <h1>📊 Panel Financiero</h1>
+
     <div id="crypto"></div>
     <div id="forex"></div>
     <div id="python"></div>
+
+    <!-- Gráfico en vivo -->
+    <div class="card">
+        <h3>📈 Datos en tiempo real</h3>
+        <canvas id="liveChart" width="400" height="200"></canvas>
+    </div>
 
     <script src="script.js"></script>
 </body>
