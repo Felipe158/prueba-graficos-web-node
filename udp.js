@@ -1,5 +1,8 @@
 // UDP
 const dgram = require('dgram');
+//const sockets = require('./sockets');
+
+module.exports = (io) =>{
 const udpServer = dgram.createSocket('udp4');
 
 udpServer.on('listening', () => {
@@ -8,7 +11,7 @@ udpServer.on('listening', () => {
 });
 
 udpServer.on('message', (msg, rinfo) => {
-    console.log(`Mensaje de ${rinfo.address}:${rinfo.port} → ${msg}`);
+    //console.log(`Mensaje de ${rinfo.address}:${rinfo.port} → ${msg}`);
     try {
         const jsonData = JSON.parse(msg.toString());
         io.emit('nuevosDatosUDP', jsonData);
@@ -18,3 +21,7 @@ udpServer.on('message', (msg, rinfo) => {
 });
 
 udpServer.bind(5000);
+
+
+
+}

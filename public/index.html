@@ -14,19 +14,48 @@
     <script src="script.js"></script>
     <h1>📊 Panel Financiero</h1>
 
-    <div id="crypto"></div>
-    <div id="forex"></div>
-    <div id="python"></div>
+    <div class="wrapper">
+        <div>One
+            <div id="crypto"></div>
+        </div>
+    
+        <div>Two
+            <div id="forex"></div>
+        </div>
 
-    <!-- Gráfico en vivo -->
-    <div class="card">
-        <h3>📈 Datos en tiempo real</h3>
-        <canvas id="liveChart" width="400" height="200"></canvas>       
-    </div>
+        <div>Three
+            <div id="python"></div>
+        </div>
 
-    <div class="card">
-        <h3>📈 Datos UDP en tiempo real</h3>
-        <canvas id="liveChartUDP" width="400" height="200"></canvas>        
+        <div>Four
+            <div class="card">
+            <h3>📈 Datos en tiempo real</h3>
+            <h3>Script</h3>
+            <canvas id="liveChart" width="400" height="200"></canvas>       
+            </div>
+        </div>
+        
+        <div>Five
+            <!-- Gráfico en vivo -->
+    
+            <div class="card">
+                <h3>📈 Datos en tiempo real</h3>
+                <h3>UDP</h3>
+                <canvas id="liveChartUDP" width="400" height="200"></canvas>        
+            </div>
+
+        </div>
+                <div>Six
+            <!-- Gráfico en vivo -->
+    
+            <div class="card">
+                <h3>📈 Datos en tiempo real</h3>
+                <h3>INFLUX</h3>
+                <canvas id="liveChartINFLUX" width="400" height="200"></canvas>        
+            </div>
+
+        </div>
+        
     </div>
 
 
